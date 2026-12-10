@@ -85,12 +85,12 @@ export const login = async (req: Request, res: Response) => {
       });
     }
 
-    // Generate JWT
+ // Generate JWT
     const token = generateToken(user._id.toString());
 
     res.status(200).json({
       success: true,
-      message: "Login successful",
+      message: "User logged in successfully",
       token,
       user: {
         id: user._id,

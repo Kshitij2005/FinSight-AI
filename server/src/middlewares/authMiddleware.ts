@@ -7,18 +7,19 @@ export interface AuthRequest extends Request {
   };
 }
 
-const protect = (
-  req: AuthRequest,
+const authMiddleware = (
+  req: Request,
   res: Response,
   next: NextFunction
-) => {
+): void => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({
+    res.status(401).json({
       success: false,
       message: "No token provided",
     });
+    return;
   }
 
   const token = authHeader.split(" ")[1];
@@ -35,11 +36,11 @@ const protect = (
 
     next();
   } catch {
-    return res.status(401).json({
+    res.status(401).json({
       success: false,
       message: "Invalid token",
     });
   }
 };
 
-export default protect;
+export default authMiddleware;

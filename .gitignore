@@ -1,19 +1,5 @@
-# Dependencies
 node_modules/
-
-# Environment
-.env
-.env.local
-
-# Build
 dist/
-build/
-
-# Logs
-*.log
-
-# macOS
+.env
+.env.*
 .DS_Store
-
-# VS Code settings
-.vscode/
